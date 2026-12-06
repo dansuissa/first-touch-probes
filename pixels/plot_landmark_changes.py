@@ -29,7 +29,7 @@ def plot(summary, destination):
             color = "#24665d" if key == "six_landmark_mean" else "#343b43"
             table.text(0, y, label, va="center", fontweight=weight)
             for x, column in [(.59,"median_reference_px"), (.87,"median_condition_px")]:
-                table.text(x, y, f"{float(r[column]):.1f}", ha="center", va="center")
+                table.text(x, y, f"{float(r[column]):.2f}", ha="center", va="center")
             diff = float(r["difference_px"])
             low, high = float(r["lower95_block1_px"]), float(r["upper95_block1_px"])
             forest.errorbar(diff, y, xerr=[[diff-low], [high-diff]], fmt="o",
